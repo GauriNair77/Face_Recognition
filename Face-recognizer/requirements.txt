@@ -1,0 +1,60 @@
+# =============================================================================
+# requirements.txt – Face Recognition System
+# =============================================================================
+# Install with:
+#   pip install -r requirements.txt
+#
+# Python version: 3.10+  (tested on 3.14)
+#
+# BACKEND: InsightFace + ONNX Runtime
+#   - No TensorFlow / Keras required
+#   - Python 3.10–3.14 compatible
+#   - ArcFace recognition model (buffalo_l, ~500 MB, auto-downloaded on first run)
+#   - RetinaFace detection (included in buffalo_l)
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# Core computer vision
+# ---------------------------------------------------------------------------
+opencv-python>=4.8.0          # Webcam capture, drawing, image I/O (GUI support)
+# Note: if opencv-python conflicts with opencv-python-headless already installed,
+#       run:  pip uninstall opencv-python-headless && pip install opencv-python
+Pillow>=10.0.0                 # Image loading / conversion (used by API)
+
+# ---------------------------------------------------------------------------
+# Face recognition – InsightFace (ONNX-based, no TensorFlow needed)
+# ---------------------------------------------------------------------------
+insightface>=0.7.3             # ArcFace + RetinaFace via ONNX Runtime
+onnxruntime>=1.16.0            # CPU inference engine
+# onnxruntime-gpu>=1.16.0      # Uncomment for GPU acceleration (CUDA 11.x+)
+
+# ---------------------------------------------------------------------------
+# Numerical computing
+# ---------------------------------------------------------------------------
+numpy>=1.24.0
+scipy>=1.11.0                  # Advanced distance metrics (optional)
+
+# ---------------------------------------------------------------------------
+# Database
+# ---------------------------------------------------------------------------
+# sqlite3 is part of the Python standard library – no extra install needed.
+
+# ---------------------------------------------------------------------------
+# API (optional – only needed for api.py)
+# ---------------------------------------------------------------------------
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.0.0
+
+# ---------------------------------------------------------------------------
+# Famous-person image downloader (fetch_famous_images.py)
+# ---------------------------------------------------------------------------
+requests>=2.31.0               # Wikipedia/Wikimedia API calls
+tqdm>=4.66.0                   # Progress bars for batch registration
+
+# ---------------------------------------------------------------------------
+# Development / testing (optional)
+# ---------------------------------------------------------------------------
+pytest>=7.4.0
+pytest-asyncio>=0.23.0
+httpx>=0.26.0                  # ASGI test client for FastAPI tests

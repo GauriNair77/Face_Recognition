@@ -1,0 +1,50 @@
+# ─── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ─── Virtual environments ───────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ─── Database (contains biometric data — never commit) ──────────────────────────
+database/embeddings.db
+
+# ─── Famous-person images (auto-downloaded at runtime) ──────────────────────────
+# Keep the directory itself tracked via .gitkeep but ignore images and licence logs
+famous_database/*/*.jpg
+famous_database/*/*.jpeg
+famous_database/*/*.png
+famous_database/*/*.gif
+famous_database/*/*.webp
+famous_database/*/licences.txt
+
+# ─── Logs ───────────────────────────────────────────────────────────────────────
+logs/*.log
+logs/*.log.*
+
+# ─── OS / editor artefacts ──────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.code-workspace
+
+# ─── Jupyter ────────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ─── Coverage / test artefacts ──────────────────────────────────────────────────
+.coverage
+htmlcov/
+.pytest_cache/
